@@ -1,4 +1,4 @@
-# Live Cams: World Webcams - hourly dead-cam check.
+# Live World Cams - hourly dead-cam check.
 #
 # Tests every cam the app is showing (it reads the catalogue from the live site)
 # and saves the result as status.json on the `livecams-data` branch. The app reads
@@ -10,7 +10,7 @@
 name: livecams-sweep
 on:
   schedule:
-    - cron: "17 * * * *"      # hourly, at 17 minutes past
+    - cron: "23 * * * *"      # hourly, at 23 minutes past
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,7 +37,7 @@ jobs:
         # app stops trusting it after six hours, so this is logged, not failed.
         run: |
           set +e
-          node sweep.mjs https://livecamsapp.netlify.app/data/cams.json status.json
+          node sweep.mjs https://liveworldcams.app/data/cams.json status.json
           code=$?
           if [ "$code" = "2" ]; then echo "::warning::Sweep could not run properly; status.json left unchanged."; exit 0; fi
           exit $code
